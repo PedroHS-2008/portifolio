@@ -1,0 +1,6 @@
+[2026-12-04T18:35:35.189Z] [INIT] Deep Copilot debug log started. file=c:\Users\Henriquep\OneDrive\portifolio\.deep-copilot\logs\session-2026-12-04T18-35-35-187Z.log
+[2026-12-04T18:35:35.189Z] [ACTIVATE] {"version":"0.43.1"}
+[2026-12-04T18:35:35.200Z] [PROVIDERS_LOADED] {"count":4,"ids":["anthropic","custom","deepseek","openai"]}
+[2026-12-04T18:35:35.204Z] [TERMINAL_MONITOR_STARTED] {}
+[2026-12-04T18:35:35.205Z] [STATUSBAR_REGISTERED] {"id":"deepseekAgent.statusBar"}
+[2026-12-04T18:35:35.276Z] [INLINE_COMPLETION_REGISTERED]
