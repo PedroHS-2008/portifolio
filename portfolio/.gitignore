@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.andromity
+.deep-copilot
+portifolio/node_modules
