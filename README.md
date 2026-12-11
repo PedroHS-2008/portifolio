@@ -34,35 +34,25 @@ npm run build
 Gera a pasta `dist/` com o site pronto para publicar.
 Para conferir o build localmente: `npm run preview`.
 
-## Publicar
+## Publicar (Vercel)
 
-O deploy usa build: comando `npm run build`, saída `dist`.
-O único ajuste é a **pasta raiz** (root directory), que depende de onde
-estes arquivos ficam no repositório:
+O site fica na **raiz do repositório** e o deploy é na
+[Vercel](https://vercel.com). O arquivo `vercel.json` já deixa tudo
+configurado (framework Vite, build `npm run build`, saída `dist`), então
+é só importar:
 
-- **Na raiz do repo:** root directory = `/` (ou vazio).
-- **Na subpasta `portfolio/`:** root directory = `portfolio`.
-
-### Cloudflare Pages
-
-1. No painel da Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**
-   e selecione o repositório.
-2. Configuração de build:
-   - **Framework preset:** Vite (ou None, preenchendo os campos abaixo)
-   - **Root directory:** conforme o caso acima (`/` ou `portfolio`)
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-3. **Save and Deploy.** Cada push na branch principal republica automaticamente.
-
-### Vercel
-
-1. Em vercel.com: **Add New → Project** e importe o repositório.
-2. Configuração:
-   - **Framework Preset:** Vite
-   - **Root Directory:** conforme o caso acima (`.` ou `portfolio`)
-   - **Build Command:** `npm run build` (padrão do preset)
-   - **Output Directory:** `dist` (padrão do preset)
-3. **Deploy.** Cada push republica automaticamente.
+1. Em vercel.com: **Add New → Project** e importe o repositório
+   `PedroHS-2008/portifolio`.
+2. Não precisa mudar nada: **Framework Preset** Vite, **Root Directory**
+   `./`, **Build Command** `npm run build`, **Output Directory** `dist`
+   (lidos do `vercel.json`).
+3. **Deploy.** Cada push na branch `main` republica automaticamente.
 
 > Não há rotas de SPA (a navegação é por âncoras `#sobre`, `#projetos` etc.),
-> então não precisa configurar rewrites/redirects em nenhum dos dois.
+> então não precisa configurar rewrites/redirects.
+
+### Alternativa: Cloudflare Pages
+
+Workers & Pages → Create → Pages → Connect to Git, selecione o repositório,
+framework preset **Vite**, root directory `/`, build command
+`npm run build`, build output directory `dist`, Save and Deploy.
