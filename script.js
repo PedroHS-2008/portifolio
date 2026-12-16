@@ -1,56 +1,49 @@
-// Portfólio do Pedro Henrique — JS mínimo, sem framework.
-import { FallingLeaves } from "falling-leaves";
+// Portfólio do Pedro Henrique — JS mínimo, sem framework e sem animação decorativa pesada.
 
-// Folhas de outono caindo (pacote npm `falling-leaves`, MIT).
-// Canvas fixo atrás do conteúdo (zIndex 0; main/footer têm z-index 1),
-// cliques atravessam e quem pede menos movimento não vê animação.
-const leafCount = () => (window.innerWidth < 640 ? 16 : 26);
-
-const leaves = new FallingLeaves({
-  count: leafCount(),
-  shapes: ["maple", "oak"],
-  colors: ["#d97706", "#ea8600", "#b45309", "#f59e0b", "#c2410c", "#eab308"],
-  size: [13, 26],
-  speed: [0.5, 1.2],
-  wind: [-0.2, 0.6],
-  sway: [0.4, 1.2],
-  rotationSpeed: [-1.2, 1.2],
-  opacity: 0.75,
-  zIndex: 0,
-  respectReducedMotion: true,
-});
-
-// Ajusta a quantidade de folhas ao redimensionar (mobile ↔ desktop)
-let resizeTimer;
-window.addEventListener("resize", () => {
-  clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => leaves.update({ count: leafCount() }), 200);
-});
-
-// Ano atual no rodapé
 document.getElementById("ano").textContent = new Date().getFullYear();
 
 // Menu mobile
 const toggle = document.getElementById("nav-toggle");
 const links = document.getElementById("nav-links");
 
-toggle.addEventListener("click", () => {
-  const open = links.classList.toggle("open");
+function setMenu(open) {
+  links.classList.toggle("open", open);
   toggle.setAttribute("aria-expanded", String(open));
   toggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+}
+
+toggle.addEventListener("click", () => {
+  setMenu(!links.classList.contains("open"));
 });
 
 links.addEventListener("click", (event) => {
-  if (event.target.closest("a")) {
-    links.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Abrir menu");
+  if (event.target.closest("a")) setMenu(false);
+});
+
+// Fechar com Esc, toque/clique fora do menu ou ao voltar para largura de desktop
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && links.classList.contains("open")) {
+    setMenu(false);
+    toggle.focus();
   }
 });
 
-// Scroll-reveal com IntersectionObserver
-const revealEls = document.querySelectorAll(".reveal");
+document.addEventListener("click", (event) => {
+  if (
+    links.classList.contains("open") &&
+    !event.target.closest(".nav-links") &&
+    !event.target.closest(".nav-toggle")
+  ) {
+    setMenu(false);
+  }
+});
 
+window.matchMedia("(min-width: 721px)").addEventListener("change", (event) => {
+  if (event.matches) setMenu(false);
+});
+
+// Reveal discreto ao rolar (respeita quem pede menos movimento via CSS)
+const revealEls = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries) => {
@@ -61,9 +54,26 @@ if ("IntersectionObserver" in window) {
         }
       }
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -32px 0px" }
   );
   revealEls.forEach((el) => observer.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add("visible"));
 }
+
+// Filtro de projetos (faixa inferior da grade)
+const filterBtns = document.querySelectorAll(".filter");
+const projectCards = document.querySelectorAll(".project[data-cat]");
+const projectsGrid = document.querySelector(".projects-grid");
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+    const f = btn.dataset.filter;
+    projectsGrid.classList.toggle("is-filtered", f !== "all");
+    projectCards.forEach((card) => {
+      const show = f === "all" || card.dataset.cat.split(" ").includes(f);
+      card.classList.toggle("is-hidden", !show);
+      if (show) card.classList.add("visible");
+    });
+  });
+});
