@@ -1,10 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#b45309"/>
-      <stop offset="1" stop-color="#f59e0b"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="32" y="43" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="800" fill="#2b1a05" text-anchor="middle">PH</text>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#111113" stroke="#3a3a41" stroke-width="2"/>
+  <path d="M19 50V14h14a11.5 11.5 0 0 1 0 23H19" fill="none" stroke="#f4f4f5" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M39 34l3.5 4.5" fill="none" stroke="#8e8e96" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>
+  <path d="M45 52V38M45 47a4.5 4.5 0 0 1 9 0v5" fill="none" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
