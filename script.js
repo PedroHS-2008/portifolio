@@ -157,3 +157,67 @@ filterBtns.forEach((btn) => {
     });
   });
 });
+
+// Modal de projeto (zoom da foto + legenda, vidro/água)
+{
+  const modal = document.createElement("div");
+  modal.className = "project-modal";
+  modal.hidden = true;
+  modal.innerHTML = `
+    <div class="project-modal-card" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+      <button type="button" class="project-modal-close" aria-label="Fechar">✕</button>
+      <img alt="" />
+      <div class="project-modal-caption">
+        <h3 id="project-modal-title"></h3>
+        <p></p>
+      </div>
+    </div>`;
+  document.body.appendChild(modal);
+  const card = modal.querySelector(".project-modal-card");
+  const mImg = modal.querySelector("img");
+  const mTitle = modal.querySelector("h3");
+  const mText = modal.querySelector("p");
+  const closeBtn = modal.querySelector(".project-modal-close");
+  let lastFocus = null;
+
+  const close = () => {
+    modal.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    const done = () => { modal.hidden = true; modal.removeEventListener("transitionend", done); };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) done();
+    else { modal.addEventListener("transitionend", done); setTimeout(done, 400); }
+    if (lastFocus) lastFocus.focus();
+  };
+  const open = (project, trigger) => {
+    const img = project.querySelector(".project-visual img");
+    const title = project.querySelector("h3").textContent.replace(/\s+/g, " ").trim();
+    mImg.src = img.src; mImg.alt = img.alt;
+    mTitle.textContent = title;
+    mText.textContent = project.querySelector(".project-body p").textContent.replace(/\s+/g, " ").trim();
+    lastFocus = trigger;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add("is-open")));
+    closeBtn.focus();
+  };
+
+  document.querySelectorAll(".project").forEach((project) => {
+    const visual = project.querySelector(".project-visual");
+    const name = project.querySelector("h3").textContent.replace(/\s+/g, " ").trim();
+    visual.tabIndex = 0;
+    visual.setAttribute("role", "button");
+    visual.setAttribute("aria-label", `Ampliar imagem do projeto ${name}`);
+    visual.addEventListener("click", () => open(project, visual));
+    visual.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(project, visual); }
+    });
+  });
+
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  addEventListener("keydown", (e) => {
+    if (modal.hidden) return;
+    if (e.key === "Escape") close();
+    if (e.key === "Tab") { e.preventDefault(); closeBtn.focus(); }
+  });
+}
